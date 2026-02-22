@@ -58,6 +58,31 @@ The production Node server serves:
 - Socket.IO realtime endpoint
 - static Vite build from `dist/client`
 
+## Docker
+
+Build the image:
+
+```bash
+docker build -t pong .
+```
+
+Run the container on port `8000`:
+
+```bash
+docker run --rm -p 8000:8000 --name pong pong
+```
+
+Optional runtime overrides:
+
+```bash
+docker run --rm -p 8000:8000 \
+  -e PORT=8000 \
+  -e ROOM_CODE_LENGTH=6 \
+  -e REJOIN_GRACE_MS=20000 \
+  -e TICK_RATE=60 \
+  --name pong pong
+```
+
 ## Gameplay Flow
 
 1. Player A clicks `Create Game` and gets a room code.

@@ -1,0 +1,14 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "lib": ["ES2020"],
+    "types": ["node"],
+    "rootDir": "..",
+    "outDir": "../dist",
+    "sourceMap": true,
+    "esModuleInterop": true
+  },
+  "include": ["./**/*.ts", "../shared/**/*.ts"]
+}
